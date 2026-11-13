@@ -48,7 +48,6 @@ sumTrees(depth, i, sum) = match i {
 main : () -> ()
 main() = {
     let minDepth = 4
-    -- TODO: This should actually be 21 but everything over 18 currently OOMs for me without GC (oops)
     let maxDepth = 17
     let stretchedDepth = maxDepth + 1
 

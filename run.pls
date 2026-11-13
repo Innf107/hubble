@@ -4,6 +4,8 @@ options {
     "--categories" (*) as selectedCategories: "The benchmark categories to run. Defaults to running all benchmarks"
     "-f" "--vega-flag" (*) as vegaFlags: "Flags to pass to the vega compiler"
     "--check-correctness" as checkCorrectness: "Verify that all benchmark implementations agree on their result"
+    "--min-runs" (minRuns = "4"): "The minimum number of runs to execute per benchmark per language"
+    "--warmup" (warmup = "4"): "Number of warmup runs per benchmark per language"
 }
 
 module List = import("@std/list.pls")
@@ -48,6 +50,12 @@ List.for(benchmarks, \path -> {
     buildRust(path)
     buildHaskell(path)
 
-    !hyperfine "--reference" ".build/${!basename path}-vega" ".build/${!basename path}-ghc" ".build/${!basename path}-rust" "--min-runs" 2
+    !hyperfine 
+        "-N" 
+        "--warmup" warmup 
+        "--min-runs" minRuns
+        "--reference" ".build/${!basename path}-vega" 
+        ".build/${!basename path}-ghc" 
+        ".build/${!basename path}-rust"
     ()
 })
