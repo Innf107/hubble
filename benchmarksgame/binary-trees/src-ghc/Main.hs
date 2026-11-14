@@ -42,7 +42,9 @@ main = do
     let stretchedCount = check stretchedTree
     printOutput "stretch tree" stretchedDepth stretchedCount
 
-    let longLivedTree = makePerfectTree(maxDepth);
+    -- We need the strict binding here so that this is immediately evaluated and
+    -- not just when the long lived tree is used (which wouldn't be very long lived)
+    let !longLivedTree = makePerfectTree(maxDepth);
 
     let printAtDepths depth max
             | depth <= max =do
