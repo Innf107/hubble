@@ -54,7 +54,7 @@ List.for(benchmarks, \path -> {
         "-N" 
         "--warmup" warmup 
         "--min-runs" minRuns
-        "--reference" ".build/${!basename path}-vega" 
+        ".build/${!basename path}-vega" 
         ".build/${!basename path}-ghc" 
         ".build/${!basename path}-rust"
     ()

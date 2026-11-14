@@ -29,14 +29,13 @@ printOutput(treeKind, depth, count) = {
 powerOfTwo : Int -> Int
 powerOfTwo(n) = {
     -- This isn't pretty but it's hopefully easy to optimize
-    let loop(i, acc) = {
+    loop go(i = 0, acc = 1) -> {
         if (i < n) then {
-            loop(i + 1, 2*acc)
+            go(i + 1, 2*acc)
         } else {
             acc
         }
     }
-    loop(0, 1)
 }
 
 sumTrees : (Int, Int, Int) -> Int
