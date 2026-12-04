@@ -40,7 +40,16 @@ let buildRust(path) = {
 }
 
 let buildHaskell(path) = {
-    !ghc "-O2" "-package" "text" "${path}/src-ghc/Main.hs" "-o" ".build/${!basename path}-ghc" "-v0" "-Wno-everything"
+    !ghc 
+        "-O2"
+        "-package" "text"
+        "${path}/src-ghc/Main.hs"
+        "-o" ".build/${!basename path}-ghc"
+        "-v0"
+        "-Wno-everything"
+        "-threaded"
+        "-rtsopts"
+        "-with-rtsopts=-N"
     ()
 }
 
