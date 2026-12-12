@@ -4,8 +4,8 @@ options {
     "--categories" (*) as selectedCategories: "The benchmark categories to run. Defaults to running all benchmarks"
     "-f" "--vega-flag" (*) as vegaFlags: "Flags to pass to the vega compiler"
     "--check-correctness" as checkCorrectness: "Verify that all benchmark implementations agree on their result"
-    "--min-runs" (minRuns = "4"): "The minimum number of runs to execute per benchmark per language"
-    "--warmup" (warmup = "4"): "Number of warmup runs per benchmark per language"
+    "--min-runs" (minRuns = "40"): "The minimum number of runs to execute per benchmark per language"
+    "--warmup" (warmup = "10"): "Number of warmup runs per benchmark per language"
 
     "--skip-snapshots" as skipSnapshots: "Don't run any of the saved snapshots"
     "--skip-ghc" as skipGHC: "Don't compare against GHC"
